@@ -1,0 +1,55 @@
+{
+"name": "Campaign",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome da Campanha"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "discount_percent": {
+      "type": "number",
+      "title": "Desconto (%)"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data In\u00edcio"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data Fim"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Ativa",
+        "Pausada",
+        "Encerrada"
+      ],
+      "default": "Ativa"
+    },
+    "target_exams": {
+      "type": "array",
+      "title": "Exames Inclu\u00eddos",
+      "items": {
+        "type": "string"
+      }
+    },
+    "participants_count": {
+      "type": "number",
+      "title": "Participantes",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "discount_percent",
+    "status"
+  ]
+}

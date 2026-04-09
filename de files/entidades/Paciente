@@ -1,0 +1,52 @@
+{
+"name": "Patient",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "age": {
+      "type": "number",
+      "title": "Idade"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-mail"
+    },
+    "plan": {
+      "type": "string",
+      "title": "Plano",
+      "enum": [
+        "IRB Particular",
+        "Prime Plus",
+        "Prime Essential",
+        "Prime Elite"
+      ]
+    },
+    "journey_stage": {
+      "type": "string",
+      "title": "Etapa da Jornada",
+      "enum": [
+        "Primeiro Contato",
+        "Avalia\u00e7\u00e3o",
+        "Tratamento",
+        "Acompanhamento",
+        "Fidelizado"
+      ],
+      "default": "Primeiro Contato"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "name",
+    "plan"
+  ]
+}
