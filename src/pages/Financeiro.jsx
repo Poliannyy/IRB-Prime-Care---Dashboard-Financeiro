@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
+import { client } from "@/api/Client";
 import { Search, Plus, DollarSign, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export default function Financeiro() {
   }, []);
 
   async function loadExams() {
-    const data = await base44.entities.Exam.list("-created_date", 200);
+    const data = await entities.Exam.list("-created_date", 200);
     setExams(data);
     setLoading(false);
   }
@@ -49,7 +49,7 @@ export default function Financeiro() {
       price_prime_essential: form.price_prime_essential ? parseFloat(form.price_prime_essential) : null,
       price_prime_elite: form.price_prime_elite ? parseFloat(form.price_prime_elite) : null,
     };
-    await base44.entities.Exam.create(data);
+    await .entities.Exam.create(data);
     setDialogOpen(false);
     setForm({ name: "", category: "Laboratorial", description: "", price_particular: "", price_prime_plus: "", price_prime_essential: "", price_prime_elite: "" });
     loadExams();

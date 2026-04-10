@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { client } from "@/api/Client";
 import { Plus, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,13 +24,13 @@ export default function Campanhas() {
   }, []);
 
   async function loadCampaigns() {
-    const data = await base44.entities.Campaign.list("-created_date", 100);
+   const data = await client.entities.Campaign.list();
     setCampaigns(data);
     setLoading(false);
   }
 
   async function handleCreate() {
-    await base44.entities.Campaign.create({
+    await .entities.Campaign.create({
       name: form.name,
       description: form.description,
       discount_percent: parseFloat(form.discount_percent) || 0,

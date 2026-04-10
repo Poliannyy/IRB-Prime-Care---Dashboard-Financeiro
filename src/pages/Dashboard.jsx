@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { client } from "@/api/Client";
 import { DollarSign, Megaphone, Users, Shield, TrendingUp, Activity } from "lucide-react";
 import StatCard from "../components/dashboard/StatCard";
 
@@ -11,19 +11,31 @@ export default function Dashboard() {
 
   useEffect(() => {
     async function load() {
-      const [exams, campaigns, patients] = await Promise.all([
-        base44.entities.Exam.list("-created_date", 50),
-        base44.entities.Campaign.filter({ status: "Ativa" }, "-created_date", 10),
-        base44.entities.Patient.list("-created_date", 50),
-      ]);
-      setStats({ exams: exams.length, campaigns: campaigns.length, patients: patients.length });
-      setRecentExams(exams.slice(0, 5));
-      setActiveCampaigns(campaigns.slice(0, 3));
-      setLoading(false);
+      try {
+        // Corrigido: adicionado 'client.' e removido argumentos que o seu client.js não suporta
+        const [exams, campaigns, patients] = await Promise.all([
+          client.entities.Exam.list(), 
+          client.entities.Campaign.filter({ status: "Ativa" }),
+          client.entities.Patient.list(),
+        ]);
+
+        setStats({ 
+          exams: exams.length, 
+          campaigns: campaigns.length, 
+          patients: patients.length 
+        });
+        
+        // Ordenação manual já que seu client.js é um localStorage simples
+        setRecentExams(exams.sort((a, b) => new Date(b.created_date) - new Date(a.created_date)).slice(0, 5));
+        setActiveCampaigns(campaigns.slice(0, 3));
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+      } finally {
+        setLoading(false);
+      }
     }
     load();
   }, []);
-
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">

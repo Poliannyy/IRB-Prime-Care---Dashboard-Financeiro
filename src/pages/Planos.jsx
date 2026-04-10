@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { client } from "@/api/Client";
 import { Shield, Star, Crown, Gem, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -18,7 +18,7 @@ export default function Planos() {
 
   useEffect(() => {
     async function load() {
-      const data = await base44.entities.Exam.list("name", 200);
+     const data = await client.entities.Exam.list();
       setExams(data);
       setLoading(false);
     }

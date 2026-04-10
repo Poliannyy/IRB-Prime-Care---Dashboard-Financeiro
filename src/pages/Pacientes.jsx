@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
+import { client } from "@/api/Client";
 import { Search, Plus, Users } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ export default function Pacientes() {
   }, []);
 
   async function loadPatients() {
-    const data = await base44.entities.Patient.list("-created_date", 200);
+    const data = await .entities.Patient.list("-created_date", 200);
     setPatients(data);
     setLoading(false);
   }
@@ -42,7 +42,7 @@ export default function Pacientes() {
   }, [patients, search, journeyFilter]);
 
   async function handleCreate() {
-    await base44.entities.Patient.create({
+    await .entities.Patient.create({
       name: form.name,
       age: form.age ? parseInt(form.age) : null,
       phone: form.phone || null,
