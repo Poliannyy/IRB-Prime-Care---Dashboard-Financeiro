@@ -1,0 +1,55 @@
+  {
+  "name": "Exam",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome do Exame"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categoria",
+      "enum": [
+        "Laboratorial",
+        "Imagem",
+        "Cardiologia",
+        "Oftalmologia",
+        "Ortopedia",
+        "Dermatologia",
+        "Ginecologia",
+        "Urologia",
+        "Outros"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "price_particular": {
+      "type": "number",
+      "title": "Pre\u00e7o IRB Particular"
+    },
+    "price_prime_plus": {
+      "type": "number",
+      "title": "Pre\u00e7o Prime Plus"
+    },
+    "price_prime_essential": {
+      "type": "number",
+      "title": "Pre\u00e7o Prime Essential"
+    },
+    "price_prime_elite": {
+      "type": "number",
+      "title": "Pre\u00e7o Prime Elite"
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Ativo",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "price_particular"
+  ]
+}
